@@ -1,0 +1,19 @@
+{
+  "name": "@workspace/content",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "devDependencies": {
+    "@workspace/typescript-config": "*",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

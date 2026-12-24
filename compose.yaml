@@ -1,0 +1,35 @@
+# Run:  docker compose up --build -d     then open http://localhost:3000
+# Local preview while temporary art/photos are in use:
+#       docker compose build --build-arg PREVIEW=true && docker compose up -d
+# Put TLS (HTTPS) in front of this container in production; HSTS is already sent.
+name: zpthakurgaon
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: zpthakurgaon-portal:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+    # Hardening: read-only filesystem, no Linux capabilities, no privilege escalation.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/web/.next/cache:uid=1000,gid=1000,mode=0755  # image-optimiser cache
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
